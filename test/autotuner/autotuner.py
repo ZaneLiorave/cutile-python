@@ -143,6 +143,9 @@ class TunedResult:
     grid: tuple[int, ...]
     # The updated tile dispatcher to be used for launching the kernel
     kernel: TileDispatcher
+    num_ctas: int
+    occupancy: int
+    opt_level: int
 
     def __getattr__(self, name):
         if name in self.tuned_params:
@@ -292,7 +295,10 @@ class Autotuner:
         ct.launch(stream, best_grid, best_kernel, best_packed_args)
 
         # Return the tuned result
-        return TunedResult(best_cfg.kwargs, best_grid, best_kernel)
+        return TunedResult(best_cfg.kwargs, best_grid, best_kernel,
+                           num_ctas=best_cfg.num_ctas,
+                           occupancy=best_cfg.occupancy,
+                           opt_level=best_cfg.opt_level)
 
 
 def autotune(search_space):
