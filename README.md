@@ -164,3 +164,11 @@ Copyright and License Information
 Copyright © 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 
 cuTile-Python is licensed under the Apache 2.0 license. See the [LICENSES](LICENSES/) folder for the full license text.
+
+
+## Citation
+If you use this implementation in your publication, please cite our paper.
+## Reproducibility
+Results are sensitive to hardware, dataset versions and random seeds.
+## License
+[![License-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
